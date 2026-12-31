@@ -297,7 +297,7 @@ body[data-view=home] .address:before{transform:rotate(180deg)}
 <header>
  <div class="brand"><svg aria-hidden="true"><use href="#i-star"/></svg><b>2027</b><i></i><small>鲸过零点</small></div>
  <div class="topTools">
-  <button id="music" class="topBtn" title="背景音乐：Talking to the Moon · Bruno Mars（点击可换成本地音乐）"><svg aria-hidden="true"><use href="#i-note"/></svg><span id="soundName">换音乐</span></button>
+  <button id="music" class="topBtn" hidden title="背景音乐：Talking to the Moon · Bruno Mars"><svg aria-hidden="true"><use href="#i-note"/></svg><span id="soundName">换音乐</span></button>
   <input hidden id="localFile" type="file" accept="audio/*,.mp3,.m4a,.wav,.aac,.flac,.ogg">
   <button id="full" class="topBtn iconOnly" aria-label="切换全屏" title="切换全屏"><svg aria-hidden="true"><use href="#i-max"/></svg></button>
  </div>
@@ -307,7 +307,7 @@ body[data-view=home] .address:before{transform:rotate(180deg)}
  <h1>一起跨年</h1>
  <div class="actions">
   <button class="primary" id="play"><svg aria-hidden="true"><use href="#i-play"/></svg>点亮烟花</button>
-  <button class="secondary" id="personal"><svg aria-hidden="true"><use href="#i-edit"/></svg>写祝福</button>
+  <button class="secondary" id="personal" hidden><svg aria-hidden="true"><use href="#i-edit"/></svg>写祝福</button>
  </div>
 </main>
 <button type="button" id="resetRig">回到原视角</button><div id="hint">点按放烟花　·　暂停后可拖动画面</div>
@@ -316,7 +316,7 @@ body[data-view=home] .address:before{transform:rotate(180deg)}
  <button id="restart" aria-label="重播" title="重播"><svg aria-hidden="true"><use href="#i-restart"/></svg></button>
  <input id="seek" title="播放进度" aria-label="播放进度" type="range" min="0" max="30.048" step=".016" value="0">
  <time id="readout">00:00</time>
- <button id="again" title="写祝福" aria-label="写祝福"><svg aria-hidden="true"><use href="#i-edit"/></svg><span class="caption">写祝福</span></button>
+ <button id="again" title="写祝福" aria-label="写祝福" hidden><svg aria-hidden="true"><use href="#i-edit"/></svg><span class="caption">写祝福</span></button>
  <button id="home" aria-label="回到首页" title="回到首页"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
 </section>
 <dialog id="editor" aria-labelledby="editTitle">
@@ -4680,7 +4680,7 @@ function setupBgm(){
  if(!song.isConnected){song.style.display='none';document.body.appendChild(song)}
  $('soundName').textContent='换音乐';
  $('music').title='背景音乐：Talking to the Moon · Bruno Mars（点击可换成本地音乐）';
- song.onerror=()=>{if(!isDefaultBgm)return;if(soundURL===BGM_CDN){soundURL=BGM_LOCAL;song.src=BGM_LOCAL;song.load();if(view==='play'){try{song.currentTime=Math.min(time,30);song.play()}catch(e){}}return}hadAudio=false;soundURL='';isDefaultBgm=false;$('soundName').textContent='选音乐';$('music').title='从此设备选一首歌';info('背景音乐未能加载，可点右上角选音乐')};
+ song.onerror=()=>{if(!isDefaultBgm)return;if(soundURL===BGM_CDN){soundURL=BGM_LOCAL;song.src=BGM_LOCAL;song.load();if(view==='play'){try{song.currentTime=Math.min(time,30);song.play()}catch(e){}}return}hadAudio=false;soundURL='';isDefaultBgm=false;$('soundName').textContent='选音乐';$('music').title='从此设备选一首歌';info('背景音乐未能加载，烟花会继续')};
  song.onended=()=>{hadAudio=false;start=performance.now()-Math.min(clip,song.duration||time)*1000};
 }
 function connect(){
