@@ -4484,7 +4484,7 @@ function idle(){
 function tick(n){
  if(view!=='play')return;
  let now=(n-start)/1000;
- if(hadAudio&&song.readyState>=2&&!song.ended&&!song.paused){
+ if(hadAudio&&!isDefaultBgm&&song.readyState>=2&&!song.ended&&!song.paused){
     now=song.currentTime;start=n-now*1000;
  }
  time=clamp(now,0,clip);
